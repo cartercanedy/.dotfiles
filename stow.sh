@@ -28,4 +28,4 @@ if ! command -v stow 2>&1 > /dev/null; then
   esac
 fi
 
-stow .
+stow --no-folding .
