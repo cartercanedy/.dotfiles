@@ -1,11 +1,11 @@
-font-size = "14"
-theme = One Half Dark
+font-family = Cascadia Mono NF
+font-style = "Regular"
+font-size = "15"
+theme = "One Half Dark"
 cursor-style = "block"
 cursor-style-blink = false
 shell-integration = "none"
 confirm-close-surface = false
-
+background-opacity = 0.85
+background-blur = macos-glass-regular
 keybind = ctrl+backspace=text:\x17
-
-font-family = "Cascadia Mono NF"
-font-style = "SemiLight"
