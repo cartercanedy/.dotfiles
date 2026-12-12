@@ -1,4 +1,9 @@
-source /usr/share/git/completion/git-prompt.sh
+# vim: set filetype=bash :
+
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
+
+. "$HOME/git-prompt.sh"
+. "$HOME/.cargo/env"
 
 GREEN='\033[32m'
 RED='\033[31m'
@@ -19,18 +24,22 @@ __fmt_conda_prompt() {
 
 PROMPT_COMMAND=__fmt_conda_prompt
 
-alias ll="ls -alHh"
-alias ll="ls -aHh"
+alias ll="ls -alHhG --color=always"
+alias la="ls -aHh --color=always"
+
+alias gs="git status"
+alias gd="git diff"
+alias gds="git diff --short-stat"
+alias gdss="git diff --stat"
+
+alias ghs="gh stack"
+
 set -o vi
 
 export DOTNET_ROOT="$HOME/.dotnet"
 export PATH="$PATH:$DOTNET_ROOT"
 
-alias repos="cd $HOME/source/repos"
+repos() {
+  cd "$HOME/source/repos/$1"
+}
 
-
-# Add your own exports, aliases, and functions here.
-#
-# Make an alias for invoking commands you use constantly
-# alias p='python'
-. "$HOME/.cargo/env"

@@ -107,7 +107,8 @@ compinit
 
 set -o vi
 
-complete -C '/usr/local/bin/aws_completer' aws
+complete -C '/opt/homebrew/bin/aws_completer' aws
+
 setopt HIST_IGNORE_SPACE
 
 . <(gt completion)
