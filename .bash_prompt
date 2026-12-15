@@ -2,7 +2,27 @@
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
 
-. "$HOME/git-prompt.sh"
+# Home Manager loads the helper from its Git package before sourcing this file.
+if ! typeset -f __git_ps1 >/dev/null; then
+  for git_prompt in \
+    /usr/lib/git-core/git-sh-prompt \
+    /usr/lib/git-core/git-prompt.sh \
+    /usr/share/git/completion/git-prompt.sh \
+    /usr/share/git-core/contrib/completion/git-prompt.sh \
+    /opt/homebrew/opt/git/etc/bash_completion.d/git-prompt.sh \
+    /usr/local/opt/git/etc/bash_completion.d/git-prompt.sh \
+    /Library/Developer/CommandLineTools/usr/share/git-core/git-prompt.sh
+  do
+    if [[ -r "$git_prompt" ]]; then
+      . "$git_prompt"
+      break
+    fi
+  done
+  unset git_prompt
+fi
+
+# Keep the prompt usable on systems without Git's shell integration.
+typeset -f __git_ps1 >/dev/null || __git_ps1() { :; }
 . "$HOME/.cargo/env"
 
 GREEN='\033[32m'
