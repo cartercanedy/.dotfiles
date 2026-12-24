@@ -6,12 +6,19 @@
 }:
 let
   user = config.system.primaryUser;
+  delta = "${config.homebrew.prefix}/bin/delta";
   loginShell = "/run/current-system/sw${pkgs.bashInteractive.shellPath}";
 in
 {
   system.defaults.CustomUserPreferences = {
     NSGlobalDomain."com.apple.mouse.linear" = true;
     "com.pilotmoon.scroll-reverser".InvertScrollingOn = true;
+  };
+
+  home-manager.users.${user}.programs.git.settings = {
+    core.pager = lib.mkForce delta;
+    interactive.diffFilter = lib.mkForce "${delta} --color-only";
+    delta.navigate = true;
   };
 
   environment.shells = [ pkgs.bashInteractive ];

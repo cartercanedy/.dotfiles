@@ -5,7 +5,8 @@
   ...
 }:
 let
-  delta = lib.getExe config.programs.delta.package;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+  sshKey = ".ssh/id_ed25519";
   gitPrompt = "${config.programs.git.package}/share/git/contrib/completion/git-prompt.sh";
 in
 {
@@ -15,26 +16,41 @@ in
     pkgs.btop
     pkgs.cmake
     pkgs.fastfetch
+    pkgs.nixd
   ];
 
-  programs.delta = {
+  programs.delta = lib.mkIf (!isDarwin) {
     enable = true;
     enableGitIntegration = true;
     options.navigate = true;
   };
 
-  # Use the Nix binary even when Homebrew comes first on PATH.
-  programs.git.settings = {
-    core.pager = lib.mkForce delta;
-    interactive.diffFilter = lib.mkForce "${delta} --color-only";
+  programs.git = {
+    enable = true;
+    settings.core.pager = lib.mkIf (!isDarwin) (lib.getExe config.programs.delta.package);
+
+    signing = {
+      format = "ssh";
+      key = "~/${sshKey}.pub";
+      signByDefault = true;
+    };
   };
 
-  programs.git.signing = {
-    format = lib.mkForce "openpgp";
-    key = lib.mkForce "E7BD3F578035A332F12055295C8D9BD66B6E5043";
-    signer = lib.mkForce "gpg";
-    signByDefault = true;
-  };
+  # Initialize this machine's key before Git reads its public half.
+  home.activation.generateSSHKey =
+    lib.hm.dag.entryBetween [ "gitAllowedSigners" ] [ "writeBoundary" ]
+      ''
+        (
+          key="$HOME/${sshKey}"
+          if [[ ! -e "$key" && ! -L "$key" && ! -e "$key.pub" && ! -L "$key.pub" ]]; then
+            umask 077
+            run mkdir -p "$HOME/.ssh"
+            run ${pkgs.openssh}/bin/ssh-keygen -q -t ed25519 -N "" -f "$key" </dev/null
+          elif [[ ! -f "$key" || ! -f "$key.pub" ]]; then
+            echo "Incomplete SSH keypair at $key. Leaving existing files untouched." >&2
+          fi
+        )
+      '';
 
   # The prompt sets PROMPT_COMMAND. Load it before tools add their hooks.
   programs.bash.initExtra = lib.mkBefore ''

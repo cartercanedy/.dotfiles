@@ -16,6 +16,23 @@
         "type": "github"
       }
     },
+    "nominal": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798148181,
+        "narHash": "sha256-lMfOFyNMDlPox0P+0GDGFEWA0jji6njA8z0M0xHR6HQ=",
+        "ref": "cc/init",
+        "rev": "1db10e4d0c5b16c647b17cff1ab3dba4bcb8a6ed",
+        "revCount": 463,
+        "type": "git",
+        "url": "ssh://git@github.com/nominal-io/nominal-nixpkgs"
+      },
+      "original": {
+        "ref": "cc/init",
+        "type": "git",
+        "url": "ssh://git@github.com/nominal-io/nominal-nixpkgs"
+      }
+    },
     "nvim": {
       "flake": false,
       "locked": {
@@ -35,6 +52,7 @@
     "root": {
       "inputs": {
         "aerospace": "aerospace",
+        "nominal": "nominal",
         "nvim": "nvim"
       }
     }
