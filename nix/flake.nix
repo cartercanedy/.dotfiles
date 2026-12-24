@@ -28,9 +28,19 @@
       ...
     }:
     let
-      # Evaluate Nominal with its own lockfile so private dependencies stay out of this one.
-      nominalUrl = (import ./flake.nix).inputs.nominal.url;
-      base = builtins.getFlake "${nominalUrl}&rev=${nominal.rev}";
+      # Evaluate the pinned source with Nominal's own lockfile, without a second SSH fetch.
+      # Give the tree a distinct store name so Nix preserves its revision and timestamp.
+      nominalSource = builtins.path {
+        name = "nominal-nixpkgs";
+        path = nominal.outPath;
+      };
+      base = builtins.getFlake (
+        builtins.flakeRefToString {
+          type = "path";
+          path = nominalSource;
+          inherit (nominal) narHash rev lastModified;
+        }
+      );
 
       inherit (import "${nominal}/nixos/configurations/user-configurations/carter-canedy.nix") hostName;
     in
