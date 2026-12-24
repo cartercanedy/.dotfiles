@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "aerospace": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797339211,
+        "narHash": "sha256-WNphqAbMMUkYnxkI/kSeOn2SONo0MmRiGc7//vDiZ1g=",
+        "owner": "nikitabobko",
+        "repo": "homebrew-tap",
+        "rev": "5fa4e4b787bdfaa9728e9d2c17cc844d4aa07532",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nikitabobko",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
+    "nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797352120,
+        "narHash": "sha256-2JW03HCpFj4WB77tKE6KuBzf7fbkqPp+plJzMebJ4Bw=",
+        "ref": "refs/heads/master",
+        "rev": "2b621b6d6ec6d298df2ee60bb521887b07be14b3",
+        "revCount": 73,
+        "type": "git",
+        "url": "https://github.com/cartercanedy/nvim.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/cartercanedy/nvim.git"
+      }
+    },
+    "root": {
+      "inputs": {
+        "aerospace": "aerospace",
+        "nvim": "nvim"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

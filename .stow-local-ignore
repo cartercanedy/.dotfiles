@@ -24,4 +24,4 @@ _darcs
 
 stow.sh
 
-^/home-manager\.nix$
+^/nix$

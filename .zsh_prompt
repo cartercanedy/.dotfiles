@@ -16,7 +16,7 @@ unset __conda_setup
 export VISUAL=nvim
 export EDITOR=nvim
 
-export PATH="${HOME}/.local/bin:/opt/homebrew/Cellar/bash/5.2.37/bin:/opt/homebrew/bin:$PATH"
+export PATH="${HOME}/.local/bin:/opt/homebrew/bin:$PATH"
 alias python="python3"
 alias ll="ls -alhHG --color=always"
 alias la="ls -ahHG --color=always"

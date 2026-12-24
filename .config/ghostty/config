@@ -9,4 +9,3 @@ confirm-close-surface = false
 background-opacity = 0.85
 background-blur = macos-glass-regular
 keybind = ctrl+backspace=text:\x17
-command = direct:/opt/homebrew/bin/bash

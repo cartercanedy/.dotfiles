@@ -28,7 +28,6 @@ in
         ".config/hypr/looknfeel.conf"
         ".config/hypr/monitors.conf"
         ".config/hypr/xdph.conf"
-        ".config/linearmouse/linearmouse.json"
         ".config/walker/config.toml"
         ".config/waybar/config.jsonc"
         ".config/waybar/style.css"
